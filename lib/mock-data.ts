@@ -1,0 +1,210 @@
+import type {
+  User,
+  Program,
+  Course,
+  Evaluation,
+  Grade,
+  Payment,
+  Notification,
+} from "./types"
+
+export const mockUser: User = {
+  id: "usr_01",
+  email: "maria.garcia@university.edu",
+  name: "Maria Garcia",
+  avatarUrl: "",
+  role: "student",
+  createdAt: "2024-09-01T00:00:00Z",
+}
+
+export const mockPrograms: Program[] = [
+  {
+    id: "prg_01",
+    name: "Bachelor of Science in Psychology",
+    description:
+      "A comprehensive program covering foundational and advanced psychology topics, preparing students for clinical and research careers.",
+    totalCredits: 120,
+    completedCredits: 78,
+    duration: "4 years",
+    courses: [],
+  },
+]
+
+export const mockCourses: Course[] = [
+  {
+    id: "crs_01",
+    programId: "prg_01",
+    name: "Introduction to Cognitive Psychology",
+    description: "Explore the mental processes behind perception, memory, and problem-solving.",
+    instructor: "Dr. Elena Voss",
+    credits: 4,
+    progress: 85,
+    modules: [],
+    grade: "A-",
+    status: "enrolled",
+  },
+  {
+    id: "crs_02",
+    programId: "prg_01",
+    name: "Research Methods in Psychology",
+    description: "Learn quantitative and qualitative research methodologies.",
+    instructor: "Dr. James Chen",
+    credits: 3,
+    progress: 62,
+    modules: [],
+    grade: "B+",
+    status: "enrolled",
+  },
+  {
+    id: "crs_03",
+    programId: "prg_01",
+    name: "Developmental Psychology",
+    description: "Study human development from infancy through adulthood.",
+    instructor: "Dr. Sarah Nguyen",
+    credits: 3,
+    progress: 100,
+    modules: [],
+    grade: "A",
+    status: "completed",
+  },
+  {
+    id: "crs_04",
+    programId: "prg_01",
+    name: "Abnormal Psychology",
+    description: "Understand psychological disorders and therapeutic approaches.",
+    instructor: "Dr. Michael Torres",
+    credits: 4,
+    progress: 40,
+    modules: [],
+    status: "enrolled",
+  },
+  {
+    id: "crs_05",
+    programId: "prg_01",
+    name: "Neuroscience Foundations",
+    description: "Explore the biological basis of behavior and cognition.",
+    instructor: "Dr. Aisha Patel",
+    credits: 3,
+    progress: 0,
+    modules: [],
+    status: "upcoming",
+  },
+]
+
+export const mockEvaluations: Evaluation[] = [
+  {
+    id: "eval_01",
+    courseId: "crs_01",
+    title: "Cognitive Processes Quiz",
+    type: "quiz",
+    dueDate: "2026-02-25T23:59:00Z",
+    score: 88,
+    maxScore: 100,
+    status: "graded",
+    aiGenerated: true,
+    feedback: "Strong understanding of attention and perception concepts. Review working memory models.",
+  },
+  {
+    id: "eval_02",
+    courseId: "crs_02",
+    title: "Research Design Midterm",
+    type: "midterm",
+    dueDate: "2026-03-05T23:59:00Z",
+    maxScore: 100,
+    status: "pending",
+    aiGenerated: false,
+  },
+  {
+    id: "eval_03",
+    courseId: "crs_04",
+    title: "Disorder Classification Assignment",
+    type: "assignment",
+    dueDate: "2026-03-01T23:59:00Z",
+    score: 92,
+    maxScore: 100,
+    status: "graded",
+    aiGenerated: true,
+    feedback: "Excellent categorization and analysis. Consider exploring comorbidity patterns.",
+  },
+  {
+    id: "eval_04",
+    courseId: "crs_01",
+    title: "Memory Systems Final Exam",
+    type: "final",
+    dueDate: "2026-04-15T23:59:00Z",
+    maxScore: 100,
+    status: "pending",
+    aiGenerated: true,
+  },
+]
+
+export const mockGrades: Grade[] = [
+  { courseId: "crs_03", courseName: "Developmental Psychology", grade: "A", score: 94, credits: 3, semester: "Fall 2025" },
+  { courseId: "crs_01", courseName: "Introduction to Cognitive Psychology", grade: "A-", score: 91, credits: 4, semester: "Spring 2026" },
+  { courseId: "crs_02", courseName: "Research Methods in Psychology", grade: "B+", score: 87, credits: 3, semester: "Spring 2026" },
+  { courseId: "crs_04", courseName: "Abnormal Psychology", grade: "A-", score: 90, credits: 4, semester: "Spring 2026" },
+]
+
+export const mockPayments: Payment[] = [
+  {
+    id: "pay_01",
+    description: "Spring 2026 Tuition",
+    amount: 4500,
+    currency: "USD",
+    status: "paid",
+    dueDate: "2026-01-15T00:00:00Z",
+    paidDate: "2026-01-10T00:00:00Z",
+  },
+  {
+    id: "pay_02",
+    description: "Lab Materials Fee",
+    amount: 250,
+    currency: "USD",
+    status: "paid",
+    dueDate: "2026-01-20T00:00:00Z",
+    paidDate: "2026-01-18T00:00:00Z",
+  },
+  {
+    id: "pay_03",
+    description: "Summer 2026 Tuition",
+    amount: 3200,
+    currency: "USD",
+    status: "pending",
+    dueDate: "2026-05-15T00:00:00Z",
+  },
+  {
+    id: "pay_04",
+    description: "Library Access Fee",
+    amount: 75,
+    currency: "USD",
+    status: "overdue",
+    dueDate: "2026-02-01T00:00:00Z",
+  },
+]
+
+export const mockNotifications: Notification[] = [
+  {
+    id: "notif_01",
+    title: "New Evaluation Available",
+    message: "Research Design Midterm is now available for Crs. Research Methods.",
+    type: "info",
+    read: false,
+    createdAt: "2026-02-19T10:00:00Z",
+  },
+  {
+    id: "notif_02",
+    title: "Grade Posted",
+    message: "Your grade for Cognitive Processes Quiz has been posted.",
+    type: "success",
+    read: false,
+    createdAt: "2026-02-18T14:30:00Z",
+  },
+  {
+    id: "notif_03",
+    title: "Payment Overdue",
+    message: "Library Access Fee of $75 is overdue. Please make your payment.",
+    type: "warning",
+    read: true,
+    createdAt: "2026-02-05T09:00:00Z",
+  },
+]
